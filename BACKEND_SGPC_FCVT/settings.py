@@ -10,6 +10,18 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.2/ref/settings/
 """
 
+
+
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Carpeta para almacenar banners en la raíz del proyecto
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "banners")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+
+
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -41,6 +53,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt",
      "corsheaders",
+     
     
 ]
 
@@ -160,3 +173,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",   # vite
     "http://127.0.0.1:5173",   # por si acaso
 ]
+
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from ..models import Usuario
+from core.models.usuario import Usuario
 
 
 # ===============================
@@ -8,8 +8,4 @@ from ..models import Usuario
 class SerializUsuario(serializers.ModelSerializer):
     class Meta:
         model = Usuario
-        fields = ['id', 'nombres', 'apellidos', 'email']
-
-
-
-
+        fields = ['id', 'nombres', 'apellidos', 'email', 'rol']  # ✅ Se añadió 'rol'

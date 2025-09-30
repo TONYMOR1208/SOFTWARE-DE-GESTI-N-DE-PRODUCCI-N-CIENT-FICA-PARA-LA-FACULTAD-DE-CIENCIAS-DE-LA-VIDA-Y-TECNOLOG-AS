@@ -41,6 +41,7 @@ class ViewUsuarioLogin(generics.GenericAPIView):
                         "nombres": user.nombres,
                         "apellidos": user.apellidos,
                         "email": user.email,
+                        "rol": user.rol,  # ✅ Ahora se incluye el rol
                     },
                 },
                 status=status.HTTP_200_OK,
